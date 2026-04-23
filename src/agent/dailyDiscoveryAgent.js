@@ -4,10 +4,11 @@ import { logger } from '../utils/logger.js';
 import { saveDiscovery } from '../utils/fileStore.js';
 
 export class DailyDiscoveryAgent {
-  constructor({ youtubeService, discoveryService, whatsAppService, scheduleTime, scheduleTimezone }) {
+  constructor({ youtubeService, discoveryService, whatsAppService, emailService, scheduleTime, scheduleTimezone }) {
     this.youtubeService = youtubeService;
     this.discoveryService = discoveryService;
     this.whatsAppService = whatsAppService;
+    this.emailService = emailService;
     this.scheduleTime = scheduleTime;
     this.scheduleTimezone = scheduleTimezone;
   }
@@ -34,7 +35,9 @@ export class DailyDiscoveryAgent {
     }
 
     logger.info(`Saved report files: ${paths.jsonPath}, ${paths.markdownPath}`);
+
     await this.sendReportToWhatsApp(report);
+    await this.sendReportToEmail(report);
 
     return report;
   }
@@ -50,6 +53,20 @@ export class DailyDiscoveryAgent {
       logger.info('WhatsApp report sent successfully.');
     } catch (error) {
       logger.error(`WhatsApp report send failed: ${error.message}`);
+    }
+  }
+
+  async sendReportToEmail(report) {
+    if (!this.emailService?.isConfigured()) {
+      logger.warn('Email not configured. Skipping email report delivery.');
+      return;
+    }
+
+    try {
+      await this.emailService.sendEmail(report);
+      logger.info('Email report sent successfully.');
+    } catch (error) {
+      logger.error(`Email report send failed: ${error.message}`);
     }
   }
 

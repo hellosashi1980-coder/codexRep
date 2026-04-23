@@ -6,7 +6,8 @@ This project runs an AI-style discovery workflow that:
 2. Extracts and scores blog-like links from video descriptions.
 3. Saves a daily report and prints the **best discovered blog link**.
 4. Sends the report summary to a personal WhatsApp number (optional).
-5. Runs every day at **10:00 PM** (default: `America/New_York`).
+5. Sends the report summary by email using Gmail SMTP (optional).
+6. Runs every day at **10:00 PM** (default: `America/New_York`).
 
 ## Project structure
 
@@ -19,6 +20,7 @@ This project runs an AI-style discovery workflow that:
 │   │   └── env.js
 │   ├── services
 │   │   ├── blogDiscoveryService.js
+│   │   ├── emailService.js
 │   │   ├── whatsappService.js
 │   │   └── youtubeService.js
 │   └── utils
@@ -57,6 +59,11 @@ This project runs an AI-style discovery workflow that:
    - `WHATSAPP_PHONE_NUMBER_ID`
    - `WHATSAPP_RECIPIENT_NUMBER` (with country code, e.g. `91XXXXXXXXXX`)
 
+   Optional Email delivery (Gmail SMTP):
+   - `EMAIL_USER` (your Gmail address)
+   - `EMAIL_PASS` (Gmail app password)
+   - `EMAIL_TO` (recipient email)
+
 ## WhatsApp Cloud API setup
 
 1. Create a Meta app and enable WhatsApp Cloud API.
@@ -64,7 +71,13 @@ This project runs an AI-style discovery workflow that:
 3. Add the recipient number in your WhatsApp Cloud API allowed recipients (or send to numbers allowed by your business account setup).
 4. Set the WhatsApp env variables in `.env`.
 
-If WhatsApp variables are not configured, the app still runs and saves reports, but skips WhatsApp sending.
+## Gmail SMTP setup
+
+1. Turn on 2-Step Verification for your Gmail account.
+2. Generate an App Password from Google Account security settings.
+3. Set `EMAIL_USER`, `EMAIL_PASS`, and `EMAIL_TO` in `.env`.
+
+If WhatsApp or Email variables are not configured, the app still runs and saves reports, but skips those delivery channels.
 
 ## Run
 
@@ -87,4 +100,4 @@ Each run writes report files to `output/`:
 - `discovery-YYYY-MM-DD.json`
 - `discovery-YYYY-MM-DD.md`
 
-The top-ranked link is logged to console and sent to WhatsApp (if configured).
+The top-ranked link is logged to console and sent to configured notification channels.

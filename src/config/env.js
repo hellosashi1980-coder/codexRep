@@ -16,7 +16,10 @@ export const env = {
   scheduleTimezone: process.env.SCHEDULE_TZ || 'America/New_York',
   whatsappAccessToken: process.env.WHATSAPP_ACCESS_TOKEN,
   whatsappPhoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID,
-  whatsappRecipientNumber: process.env.WHATSAPP_RECIPIENT_NUMBER
+  whatsappRecipientNumber: process.env.WHATSAPP_RECIPIENT_NUMBER,
+  emailUser: process.env.EMAIL_USER,
+  emailPass: process.env.EMAIL_PASS,
+  emailTo: process.env.EMAIL_TO
 };
 
 export const validateEnv = () => {
