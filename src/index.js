@@ -1,6 +1,7 @@
 import { DailyDiscoveryAgent } from './agent/dailyDiscoveryAgent.js';
 import { env, validateEnv } from './config/env.js';
 import { BlogDiscoveryService } from './services/blogDiscoveryService.js';
+import { WhatsAppService } from './services/whatsappService.js';
 import { YouTubeService } from './services/youtubeService.js';
 import { logger } from './utils/logger.js';
 
@@ -15,10 +16,16 @@ const bootstrap = async () => {
   });
 
   const discoveryService = new BlogDiscoveryService();
+  const whatsAppService = new WhatsAppService({
+    accessToken: env.whatsappAccessToken,
+    phoneNumberId: env.whatsappPhoneNumberId,
+    recipientNumber: env.whatsappRecipientNumber
+  });
 
   const agent = new DailyDiscoveryAgent({
     youtubeService,
     discoveryService,
+    whatsAppService,
     scheduleTime: env.scheduleTime,
     scheduleTimezone: env.scheduleTimezone
   });

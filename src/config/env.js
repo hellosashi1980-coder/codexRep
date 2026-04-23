@@ -13,7 +13,10 @@ export const env = {
   youtubeSearchQuery: process.env.YOUTUBE_SEARCH_QUERY,
   maxVideos: toInt(process.env.MAX_VIDEOS, 10),
   scheduleTime: process.env.SCHEDULE_TIME || '0 22 * * *',
-  scheduleTimezone: process.env.SCHEDULE_TZ || 'America/New_York'
+  scheduleTimezone: process.env.SCHEDULE_TZ || 'America/New_York',
+  whatsappAccessToken: process.env.WHATSAPP_ACCESS_TOKEN,
+  whatsappPhoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID,
+  whatsappRecipientNumber: process.env.WHATSAPP_RECIPIENT_NUMBER
 };
 
 export const validateEnv = () => {

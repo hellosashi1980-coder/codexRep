@@ -4,9 +4,10 @@ import { logger } from '../utils/logger.js';
 import { saveDiscovery } from '../utils/fileStore.js';
 
 export class DailyDiscoveryAgent {
-  constructor({ youtubeService, discoveryService, scheduleTime, scheduleTimezone }) {
+  constructor({ youtubeService, discoveryService, whatsAppService, scheduleTime, scheduleTimezone }) {
     this.youtubeService = youtubeService;
     this.discoveryService = discoveryService;
+    this.whatsAppService = whatsAppService;
     this.scheduleTime = scheduleTime;
     this.scheduleTimezone = scheduleTimezone;
   }
@@ -33,7 +34,23 @@ export class DailyDiscoveryAgent {
     }
 
     logger.info(`Saved report files: ${paths.jsonPath}, ${paths.markdownPath}`);
+    await this.sendReportToWhatsApp(report);
+
     return report;
+  }
+
+  async sendReportToWhatsApp(report) {
+    if (!this.whatsAppService?.isConfigured()) {
+      logger.warn('WhatsApp not configured. Skipping WhatsApp report delivery.');
+      return;
+    }
+
+    try {
+      await this.whatsAppService.sendReport(report);
+      logger.info('WhatsApp report sent successfully.');
+    } catch (error) {
+      logger.error(`WhatsApp report send failed: ${error.message}`);
+    }
   }
 
   schedule() {
